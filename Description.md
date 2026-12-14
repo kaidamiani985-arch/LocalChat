@@ -8,7 +8,7 @@ This page shows the main design documents for LocalChat.
 
 ## ERD
 
-I used colour to make this one easier to read.
+Don't ask why I used colour for just this one
 
 ![LocalChat ERD](https://github.com/user-attachments/assets/689cd862-4db5-4f9b-8349-7bba8c1aaf2d)
 
@@ -18,7 +18,7 @@ I used colour to make this one easier to read.
 
 ## Data Dictionary
 
-This table includes the most important variables; there are more in the code.
+This table includes the most important variables there were more in the code.
 
 | Variable / Field | Data Type | Format / Example | Description |
 |---|---|---|---|
