@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chat</title>
+  <link rel="stylesheet" href="/static/stylesheet.css">
+</head>
+<body>
+    <h1>Chat</h1>
+
+<textarea id="box" rows="12" cols="30" readonly></textarea><br>
+
+<form onsubmit="send(); return false;">
+  <input id="msg" type="text">
+  <button type="button" onclick="send()">Send</button>
+</form>
+
+<script>
+async function send() {
+    if (!msg.value.trim()) return;
+    await fetch("/send", {
+        method: "POST",
+        body: msg.value
+    });
+    msg.value = "";
+}
+
+async function update() {
+    const data = await (await fetch("/messages")).json();
+    box.value = data.map(r => r.join(" - ")).join("\n");
+}
+
+update();
+setInterval(update, 1000);
+</script>
+</body>
+</html>
